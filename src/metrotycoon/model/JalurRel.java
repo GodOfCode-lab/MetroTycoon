@@ -6,11 +6,17 @@ public class JalurRel {
     private Stasiun tujuan;
     private int waktuMenit;
     private double tarifDasar;
+    private boolean aktif;
 
     public JalurRel(Stasiun tujuan, int waktuMenit, double tarifDasar) {
+        this(tujuan, waktuMenit, tarifDasar, true);
+    }
+
+    public JalurRel(Stasiun tujuan, int waktuMenit, double tarifDasar, boolean aktif) {
         this.tujuan = tujuan;
         this.waktuMenit = waktuMenit;
         this.tarifDasar = tarifDasar;
+        this.aktif = aktif;
     }
 
     public Stasiun getTujuan() {
@@ -23,6 +29,14 @@ public class JalurRel {
 
     public double getTarifDasar() {
         return tarifDasar;
+    }
+
+    public boolean isAktif() {
+        return aktif;
+    }
+
+    public void setAktif(boolean aktif) {
+        this.aktif = aktif;
     }
 
     @Override
@@ -40,6 +54,8 @@ public class JalurRel {
 
     @Override
     public String toString() {
-        return String.format("-> %s (%d mnt | Rp%,.0f)", tujuan.getKode(), waktuMenit, tarifDasar);
+        String statusRel = aktif ? "AKTIF" : "NON-AKTIF";
+        return String.format("-> %s [%s] (%d mnt | Rp%,.0f)",
+                tujuan.getKode(), statusRel, waktuMenit, tarifDasar);
     }
 }

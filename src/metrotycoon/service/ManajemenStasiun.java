@@ -13,6 +13,10 @@ public class ManajemenStasiun {
         this.papanJadwal = new ArrayList<>();
     }
 
+    public List<JadwalKereta> getPapanJadwal() {
+        return papanJadwal;
+    }
+
     public void tambahJadwal(JadwalKereta jadwal) {
         papanJadwal.add(jadwal);
         urutkanJadwalInsertionSort();
@@ -38,11 +42,11 @@ public class ManajemenStasiun {
             System.out.println("  Belum ada jadwal kereta terdaftar.");
             return;
         }
-        System.out.printf("  %-7s | %-8s | %-18s | %-10s -> %-10s%n",
+        System.out.printf("  %-7s | %-8s | %-24s | %-8s -> %-8s%n",
                 "JAM", "ID KA", "ARMADA", "ASAL", "TUJUAN");
-        System.out.println("  ------------------------------------------------------------------");
+        System.out.println("  ------------------------------------------------------------------------");
         for (JadwalKereta j : papanJadwal) {
-            System.out.printf("  %-7s | %-8s | %-18s | %-10s -> %-10s%n",
+            System.out.printf("  %-7s | %-8s | %-24s | %-8s -> %-8s%n",
                     j.getFormatJam(),
                     j.getKereta().getId(),
                     j.getKereta().getNama() + " (" + j.getKereta().getJenis() + ")",
@@ -51,17 +55,18 @@ public class ManajemenStasiun {
         }
     }
 
-    // Simulasi Queue FIFO pada jalur peron stasiun
-    public void prosesAntreanPeron(Stasiun stasiun, Kereta keretaBaru) {
+    public boolean prosesAntreanPeron(Stasiun stasiun, Kereta keretaBaru) {
         stasiun.masukAntrean(keretaBaru);
         if (stasiun.getAntreanPeron().size() > stasiun.getKapasitasPeron()) {
             Kereta berangkat = stasiun.berangkatkanDariPeron();
-            System.out.printf("  [Peron %s] Penuh -> %s diberangkatkan (FIFO), %s masuk antrean.%n",
-                    stasiun.getKode(), berangkat.getId(), keretaBaru.getId());
+            System.out.printf("  [!] Peron %s PENUH (Kapasitas: %d) -> %s diberangkatkan (FIFO), %s antre.%n",
+                    stasiun.getKode(), stasiun.getKapasitasPeron(), berangkat.getId(), keretaBaru.getId());
+            return true;
         } else {
-            System.out.printf("  [Peron %s] %s masuk peron (Antrean: %d/%d).%n",
+            System.out.printf("  [Peron %s] %s masuk peron (Terisi: %d/%d).%n",
                     stasiun.getKode(), keretaBaru.getId(),
                     stasiun.getAntreanPeron().size(), stasiun.getKapasitasPeron());
+            return false;
         }
     }
 }

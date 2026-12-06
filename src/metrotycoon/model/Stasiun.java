@@ -41,6 +41,14 @@ public class Stasiun {
         return antreanPeron.poll();
     }
 
+    public void tambahPeron() {
+        this.kapasitasPeron++;
+    }
+
+    public void resetPeronHarian() {
+        this.antreanPeron.clear();
+    }
+
     @Override
     public String toString() {
         return "[" + kode + "] " + nama;

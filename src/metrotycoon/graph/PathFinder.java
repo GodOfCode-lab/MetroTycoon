@@ -21,7 +21,7 @@ public class PathFinder {
         }
     }
 
-    // ALGORITMA 1: Dijkstra's Algorithm (Rute Tercepat atau Tarif Termurah)
+    // ALGORITMA 1: Dijkstra's Algorithm (Hanya menelusuri jalur rel yang AKTIF)
     public HasilRute cariRuteDijkstra(JaringanRel graf, Stasiun asal, Stasiun tujuan, boolean prioritasWaktu) {
         if (asal == null || tujuan == null) return null;
 
@@ -43,6 +43,8 @@ public class PathFinder {
             if (u.equals(tujuan)) break;
 
             for (JalurRel rel : graf.getTetangga(u)) {
+                if (!rel.isAktif()) continue; // Abaikan jalur rel non-aktif
+
                 Stasiun v = rel.getTujuan();
                 double bobot = prioritasWaktu ? rel.getWaktuMenit() : rel.getTarifDasar();
                 double jarakBaru = dist.get(u) + bobot;
@@ -58,7 +60,7 @@ public class PathFinder {
         return bangunHasilRute(graf, prev, asal, tujuan);
     }
 
-    // ALGORITMA 2: Breadth-First Search (Rute dengan Jumlah Transit Paling Sedikit)
+    // ALGORITMA 2: Breadth-First Search (Hanya menelusuri jalur rel yang AKTIF)
     public HasilRute cariRuteBFS(JaringanRel graf, Stasiun asal, Stasiun tujuan) {
         if (asal == null || tujuan == null) return null;
 
@@ -74,6 +76,8 @@ public class PathFinder {
             if (u.equals(tujuan)) break;
 
             for (JalurRel rel : graf.getTetangga(u)) {
+                if (!rel.isAktif()) continue; // Abaikan jalur rel non-aktif
+
                 Stasiun v = rel.getTujuan();
                 if (!visited.contains(v)) {
                     visited.add(v);
@@ -88,7 +92,7 @@ public class PathFinder {
 
     private HasilRute bangunHasilRute(JaringanRel graf, Map<Stasiun, Stasiun> prev, Stasiun asal, Stasiun tujuan) {
         if (!asal.equals(tujuan) && !prev.containsKey(tujuan)) {
-            return null; // Tidak ada rute yang menghubungkan asal ke tujuan
+            return null;
         }
 
         LinkedList<Stasiun> jalur = new LinkedList<>();
@@ -102,7 +106,7 @@ public class PathFinder {
         double totalTarif = 0;
         for (int i = 0; i < jalur.size() - 1; i++) {
             JalurRel rel = graf.getRel(jalur.get(i), jalur.get(i + 1));
-            if (rel != null) {
+            if (rel != null && rel.isAktif()) {
                 totalWaktu += rel.getWaktuMenit();
                 totalTarif += rel.getTarifDasar();
             }
