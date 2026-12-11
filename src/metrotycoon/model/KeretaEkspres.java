@@ -2,23 +2,22 @@ package metrotycoon.model;
 
 public class KeretaEkspres extends Kereta {
     public KeretaEkspres(String id, String nama) {
-        super(id, nama, 80);
-    }
-
-    @Override
-    public int hitungWaktuTempuh(int waktuDasar) {
-        // 30% lebih cepat dari waktu dasar
-        return Math.max(1, (int) Math.round(waktuDasar * 0.7));
-    }
-
-    @Override
-    public double hitungTarif(double tarifDasar) {
-        // Tarif 1.5x lebih mahal
-        return tarifDasar * 1.5;
+        // Kapasitas 100 penumpang, waktu tempuh 30% lebih cepat, tarif 1.5x, ops Rp 750.000/hari
+        super(id, nama, 100, 750_000);
     }
 
     @Override
     public String getJenis() {
         return "Ekspres";
+    }
+
+    @Override
+    public int hitungWaktuTempuh(int waktuDasarMenit) {
+        return (int) Math.round(waktuDasarMenit * 0.70);
+    }
+
+    @Override
+    public double hitungTarif(double tarifDasar) {
+        return tarifDasar * 1.5;
     }
 }

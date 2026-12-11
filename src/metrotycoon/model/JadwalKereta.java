@@ -4,7 +4,7 @@ public class JadwalKereta {
     private Kereta kereta;
     private Stasiun asal;
     private Stasiun tujuan;
-    private int waktuBerangkatMenit; // Disimpan dalam menit sejak 00:00 (misal 480 = 08:00)
+    private int waktuBerangkatMenit;
 
     public JadwalKereta(Kereta kereta, Stasiun asal, Stasiun tujuan, int waktuBerangkatMenit) {
         this.kereta = kereta;
