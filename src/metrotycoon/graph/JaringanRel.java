@@ -58,8 +58,7 @@ public class JaringanRel {
     public boolean bangunRelDuaArah(String kodeA, String kodeB, int waktuMenit, double tarifDasar) {
         Stasiun a = getStasiun(kodeA);
         Stasiun b = getStasiun(kodeB);
-        if (a == null || b == null || a.equals(b)) return false;
-        if (adaRel(kodeA, kodeB)) return false;
+        if (a == null || b == null || a.equals(b) || adaRel(kodeA, kodeB)) return false;
 
         adjacencyList.get(a).add(new JalurRel(b, waktuMenit, tarifDasar, true));
         adjacencyList.get(b).add(new JalurRel(a, waktuMenit, tarifDasar, true));
@@ -69,8 +68,7 @@ public class JaringanRel {
     public boolean tambahRelNonAktifDuaArah(String kodeA, String kodeB, int waktuMenit, double tarifDasar) {
         Stasiun a = getStasiun(kodeA);
         Stasiun b = getStasiun(kodeB);
-        if (a == null || b == null || a.equals(b)) return false;
-        if (adaRel(kodeA, kodeB)) return false;
+        if (a == null || b == null || a.equals(b) || adaRel(kodeA, kodeB)) return false;
 
         adjacencyList.get(a).add(new JalurRel(b, waktuMenit, tarifDasar, false));
         adjacencyList.get(b).add(new JalurRel(a, waktuMenit, tarifDasar, false));
@@ -102,7 +100,7 @@ public class JaringanRel {
                     String kunci = k1.compareTo(k2) < 0 ? k1 + "-" + k2 : k2 + "-" + k1;
                     if (!tercatat.contains(kunci)) {
                         tercatat.add(kunci);
-                        hasil.add(String.format("%s (%s) <---> %s (%s) | Waktu: %d mnt | Tarif: Rp%,.0f",
+                        hasil.add(String.format("%s (%s) <---> %s (%s) | Waktu: %d mnt | Tarif Segmen: Rp%,.0f",
                                 k1, s.getNama(), k2, rel.getTujuan().getNama(),
                                 rel.getWaktuMenit(), rel.getTarifDasar()));
                     }
@@ -130,7 +128,7 @@ public class JaringanRel {
         String jlrBo = sudahTerhubungAktif("KLT", "BO") ? "===" : "...";
 
         System.out.println("\n========================= PETA JARINGAN REL JAWA TIMUR =========================");
-        System.out.printf("Statistik Graf: %d Stasiun | %d Rel Aktif | %d Rel Non-Aktif (Bisa Direaktivasi)%n",
+        System.out.printf("Statistik Graf: %d Stasiun | %d Rel Aktif | %d Rel Non-Aktif%n",
                 daftarStasiun.size(), relAktif / 2, relNonAktif / 2);
         System.out.println("--------------------------------------------------------------------------------");
         System.out.println("  [PANTURA]    [BJ:Bojonegoro] ===========> [SBI:Sby Pasarturi] === [SB:Sby Kota]");

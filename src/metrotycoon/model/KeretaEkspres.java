@@ -2,8 +2,8 @@ package metrotycoon.model;
 
 public class KeretaEkspres extends Kereta {
     public KeretaEkspres(String id, String nama) {
-        // Kapasitas 100 penumpang, waktu tempuh 30% lebih cepat, tarif 1.5x, ops Rp 750.000/hari
-        super(id, nama, 100, 750_000);
+        // Kapasitas 100 penumpang, waktu tempuh 30% lebih cepat, tarif 1.6x, ops Rp 1.400.000/hari
+        super(id, nama, 100, 1_400_000);
     }
 
     @Override
@@ -18,6 +18,6 @@ public class KeretaEkspres extends Kereta {
 
     @Override
     public double hitungTarif(double tarifDasar) {
-        return tarifDasar * 1.5;
+        return tarifDasar * 1.6;
     }
 }

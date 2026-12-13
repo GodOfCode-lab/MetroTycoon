@@ -21,7 +21,7 @@ public class PathFinder {
         }
     }
 
-    // ALGORITMA 1: Dijkstra's Algorithm (Rute Tercepat atau Tarif Termurah pada rel AKTIF)
+    // ALGORITMA 1: Dijkstra's Algorithm (Rute Tercepat atau Tarif Termurah)
     public HasilRute cariRuteDijkstra(JaringanRel graf, Stasiun asal, Stasiun tujuan, boolean prioritasWaktu) {
         if (asal == null || tujuan == null) return null;
 
@@ -43,7 +43,7 @@ public class PathFinder {
             if (u.equals(tujuan)) break;
 
             for (JalurRel rel : graf.getTetangga(u)) {
-                if (!rel.isAktif()) continue; // Abaikan jalur non-aktif
+                if (!rel.isAktif()) continue;
 
                 Stasiun v = rel.getTujuan();
                 double bobot = prioritasWaktu ? rel.getWaktuMenit() : rel.getTarifDasar();
@@ -60,7 +60,7 @@ public class PathFinder {
         return bangunHasilRute(graf, prev, asal, tujuan);
     }
 
-    // ALGORITMA 2: Breadth-First Search (Rute Minim Transit pada rel AKTIF)
+    // ALGORITMA 2: Breadth-First Search (Rute dengan Jumlah Stasiun/Transit Paling Sedikit)
     public HasilRute cariRuteBFS(JaringanRel graf, Stasiun asal, Stasiun tujuan) {
         if (asal == null || tujuan == null) return null;
 
@@ -76,7 +76,7 @@ public class PathFinder {
             if (u.equals(tujuan)) break;
 
             for (JalurRel rel : graf.getTetangga(u)) {
-                if (!rel.isAktif()) continue; // Abaikan jalur non-aktif
+                if (!rel.isAktif()) continue;
 
                 Stasiun v = rel.getTujuan();
                 if (!visited.contains(v)) {

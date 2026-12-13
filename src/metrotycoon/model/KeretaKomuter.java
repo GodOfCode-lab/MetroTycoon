@@ -2,8 +2,8 @@ package metrotycoon.model;
 
 public class KeretaKomuter extends Kereta {
     public KeretaKomuter(String id, String nama) {
-        // Kapasitas besar (160 penumpang), biaya operasional hemat (Rp 450.000/hari)
-        super(id, nama, 160, 450_000);
+        // Kapasitas besar (160 penumpang), biaya operasional hemat (Rp 800.000/hari)
+        super(id, nama, 160, 800_000);
     }
 
     @Override
