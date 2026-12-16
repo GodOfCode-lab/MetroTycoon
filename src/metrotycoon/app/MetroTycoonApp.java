@@ -105,19 +105,19 @@ public class MetroTycoonApp {
 
         // 2. Bangun Jalur Rel Utama Aktif (Tarif dasar realistis: Rp 20.000 - Rp 65.000 per segmen)
         jaringanRel.bangunRelDuaArah("MN",  "KTS", 62, 50_000);
-        jaringanRel.bangunRelDuaArah("KTS", "KD",  30, 25_000);
-        jaringanRel.bangunRelDuaArah("KD",  "BL",  42, 35_000);
-        jaringanRel.bangunRelDuaArah("BL",  "ML",  76, 55_000);
-        jaringanRel.bangunRelDuaArah("ML",  "BG",  59, 45_000);
+        jaringanRel.bangunRelDuaArah("KTS", "KD",  37, 25_000);
+        jaringanRel.bangunRelDuaArah("KD",  "BL",  88, 35_000);
+        jaringanRel.bangunRelDuaArah("BL",  "ML",  140, 55_000);
+        jaringanRel.bangunRelDuaArah("ML",  "BG",  72, 45_000);
 
         jaringanRel.bangunRelDuaArah("KTS", "MR",  37, 30_000);
-        jaringanRel.bangunRelDuaArah("MR",  "WO",  40, 35_000);
+        jaringanRel.bangunRelDuaArah("MR",  "WO",  31, 35_000);
         jaringanRel.bangunRelDuaArah("WO",  "SGU", 10, 20_000);
         jaringanRel.bangunRelDuaArah("SGU", "SB",  12, 20_000);
         jaringanRel.bangunRelDuaArah("SB",  "SBI", 10, 20_000);
         jaringanRel.bangunRelDuaArah("SBI", "BJ",  95, 65_000);
 
-        jaringanRel.bangunRelDuaArah("WO",  "SDA", 22, 25_000);
+        jaringanRel.bangunRelDuaArah("WO",  "SDA", 25, 25_000);
         jaringanRel.bangunRelDuaArah("SDA", "BG",  28, 25_000);
         jaringanRel.bangunRelDuaArah("BG",  "PB",  55, 45_000);
         jaringanRel.bangunRelDuaArah("PB",  "KK",  40, 35_000);
