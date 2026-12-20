@@ -104,27 +104,27 @@ public class MetroTycoonApp {
         }
 
         // 2. Bangun Jalur Rel Utama Aktif (Tarif dasar realistis: Rp 20.000 - Rp 65.000 per segmen)
-        jaringanRel.bangunRelDuaArah("MN",  "KTS", 62, 50_000);
-        jaringanRel.bangunRelDuaArah("KTS", "KD",  37, 25_000);
-        jaringanRel.bangunRelDuaArah("KD",  "BL",  88, 35_000);
-        jaringanRel.bangunRelDuaArah("BL",  "ML",  140, 55_000);
-        jaringanRel.bangunRelDuaArah("ML",  "BG",  72, 45_000);
+        jaringanRel.bangunRelDuaArah("MN",  "KTS", 51, 50_000);
+        jaringanRel.bangunRelDuaArah("KTS", "KD",  23, 25_000);
+        jaringanRel.bangunRelDuaArah("KD",  "BL",  52, 35_000);
+        jaringanRel.bangunRelDuaArah("BL",  "ML",  92, 55_000);
+        jaringanRel.bangunRelDuaArah("ML",  "BG",  62, 45_000);
 
-        jaringanRel.bangunRelDuaArah("KTS", "MR",  37, 30_000);
-        jaringanRel.bangunRelDuaArah("MR",  "WO",  31, 35_000);
-        jaringanRel.bangunRelDuaArah("WO",  "SGU", 10, 20_000);
-        jaringanRel.bangunRelDuaArah("SGU", "SB",  12, 20_000);
+        jaringanRel.bangunRelDuaArah("KTS", "MR",  33, 30_000);
+        jaringanRel.bangunRelDuaArah("MR",  "WO",  35, 35_000);
+        jaringanRel.bangunRelDuaArah("WO",  "SGU", 6, 20_000);
+        jaringanRel.bangunRelDuaArah("SGU", "SB",  8, 20_000);
         jaringanRel.bangunRelDuaArah("SB",  "SBI", 10, 20_000);
-        jaringanRel.bangunRelDuaArah("SBI", "BJ",  95, 65_000);
+        jaringanRel.bangunRelDuaArah("SBI", "BJ",  85, 65_000);
 
-        jaringanRel.bangunRelDuaArah("WO",  "SDA", 25, 25_000);
-        jaringanRel.bangunRelDuaArah("SDA", "BG",  28, 25_000);
-        jaringanRel.bangunRelDuaArah("BG",  "PB",  55, 45_000);
+        jaringanRel.bangunRelDuaArah("WO",  "SDA", 18, 25_000);
+        jaringanRel.bangunRelDuaArah("SDA", "BG",  21, 25_000);
+        jaringanRel.bangunRelDuaArah("BG",  "PB",  50, 45_000);
         jaringanRel.bangunRelDuaArah("PB",  "KK",  40, 35_000);
         jaringanRel.bangunRelDuaArah("KK",  "JR",  65, 50_000);
-        jaringanRel.bangunRelDuaArah("JR",  "KLT", 25, 25_000);
-        jaringanRel.bangunRelDuaArah("KLT", "BWI", 85, 65_000);
-        jaringanRel.bangunRelDuaArah("BWI", "KTG", 18, 20_000);
+        jaringanRel.bangunRelDuaArah("JR",  "KLT", 22, 25_000);
+        jaringanRel.bangunRelDuaArah("KLT", "BWI", 105, 65_000);
+        jaringanRel.bangunRelDuaArah("BWI", "KTG", 14, 20_000);
 
         // 3. Tambahkan 3 Jalur Rel NON-AKTIF (Bisa direaktivasi di Menu 4)
         jaringanRel.tambahRelNonAktifDuaArah("MN",  "PO", 35, 35_000);
